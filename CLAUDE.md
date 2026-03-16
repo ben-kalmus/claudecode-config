@@ -23,4 +23,6 @@ Go mono repo base branch is master.
 Do not use `` or quotes within [] when creating a source code link.
 [example](https://github.com/algolia/metis/blob/main/modules/services/api/internal/compositions/schema/query_parameters.go#L96)
 # Coding Style
-Never commit your own changes unless directly asked to.
+Never commit your own changes unless directly asked to by the user.
+Never stage your changes unless directly asked to by the user.
+Never push or pull, resolve conflicts or rebase/merge UNLESS asked to by user.
