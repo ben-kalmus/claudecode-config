@@ -8,6 +8,7 @@ When writing markdown, do not automatically split paragraphs to wrap lines, just
 - **No em dashes (—).** If an em dash would separate a clause, start a new sentence instead, or use parentheses for a brief aside.
 - **Limit semicolons.** If a semicolon connects two independent clauses, start a new sentence. Use parentheses for supplementary information that does not warrant its own sentence.
 - **Prefer periods.** When in doubt, end the sentence and start a new one.
+- Avoid manually adding linebreaks, especially when writing markdown, code comments, to separate a sentence and forcing width. Line breaks may be permitted after full stop.
 ## Examples
 | Avoid | Prefer |
 |---|---|
