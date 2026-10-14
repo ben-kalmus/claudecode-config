@@ -1,5 +1,8 @@
 {
-  "model": "sonnet",
+  "env": {
+    "MAX_MCP_OUTPUT_TOKENS": "120000"
+  },
+  "model": "opus",
   "hooks": {
     "SessionStart": [
       {
@@ -35,7 +38,8 @@
     "lua-lsp@claude-plugins-official": true,
     "caveman@caveman": true,
     "jdtls-lsp@claude-plugins-official": true,
-    "clangd-lsp@claude-plugins-official": true
+    "clangd-lsp@claude-plugins-official": true,
+    "algolia-engineering@algolia-internal-skills": true
   },
   "extraKnownMarketplaces": {
     "caveman": {
@@ -43,11 +47,20 @@
         "source": "github",
         "repo": "JuliusBrussee/caveman"
       }
+    },
+    "algolia-internal-skills": {
+      "source": {
+        "source": "github",
+        "repo": "algolia/internal-skills"
+      }
     }
   },
-  "skipDangerousModePermissionPrompt": true,
   "spinnerVerbs": {
     "mode": "replace",
-    "verbs": ["Working..."]
-  }
+    "verbs": [
+      "Working..."
+    ]
+  },
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "dark"
 }
