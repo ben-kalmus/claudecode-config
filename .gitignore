@@ -11,3 +11,12 @@ projects
 shell-snapshots
 history.jsonl
 stats-cache.json
+/sessions
+/plans
+/ide
+/jobs
+/mcp-needs-auth-cache.json
+/telemetry
+/state
+/daemon.log
+/daemon
