@@ -20,3 +20,11 @@ stats-cache.json
 /state
 /daemon.log
 /daemon
+.caveman-active
+.last-cleanup
+.last-update-result.json
+policy-limits.json*
+remote-settings.json*
+settings.json.bak
+/skills/demo-compositions-api/
+/skills/synced/

@@ -2,7 +2,61 @@
   "env": {
     "MAX_MCP_OUTPUT_TOKENS": "120000"
   },
-  "model": "opus",
+  "model": "haiku",
+  "permissions": {
+    "allow": [
+      "WebSearch"
+    ],
+    "ask": [
+      "Bash(rm -f *)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)"
+    ],
+    "deny": [
+      "AskUserQuestion",
+      "Read(**/*.env*)",
+      "Edit(**/*.env*)",
+      "Read(**/.ssh/**)",
+      "Edit(**/.ssh/**)",
+      "Read(~/.ssh/**)",
+      "Edit(~/.ssh/**)",
+      "Read(**/id_rsa)",
+      "Read(**/id_ed25519)",
+      "Read(**/credentials)",
+      "Read(**/secrets.*)",
+      "Bash(cat *.env*)",
+      "Bash(head *.env*)",
+      "Bash(tail *.env*)",
+      "Bash(less *.env*)",
+      "Bash(more *.env*)",
+      "Bash(nl *.env*)",
+      "Bash(rev *.env*)",
+      "Bash(sort *.env*)",
+      "Bash(od *.env*)",
+      "Bash(xxd *.env*)",
+      "Bash(cat *.ssh*)",
+      "Bash(cat *id_rsa*)",
+      "Bash(cat *id_ed25519*)",
+      "Bash(cat *credentials*)",
+      "Bash(env)",
+      "Bash(printenv*)",
+      "Bash(sudo*)",
+      "Bash(git commit *--no-verify*)",
+      "Bash(git push*)",
+      "Bash(git pull*)",
+      "Bash(git rebase*)",
+      "Bash(git merge*)",
+      "Bash(*<<*)",
+      "Bash(python* -c*)",
+      "Bash(node* -e*)",
+      "Bash(node* --eval*)",
+      "Bash(sed*)",
+      "Bash(awk*)",
+      "Bash(cat >*)",
+      "Bash(echo > *)",
+      "Bash(go generate*)"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {
