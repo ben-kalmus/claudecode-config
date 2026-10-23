@@ -9,7 +9,7 @@ hooks:
     - matcher: "Bash"
       hooks:
         - type: command
-          command: "$HOME/.claude/hooks/auditor-bash-allowlist.sh"
+          command: "$HOME/.claude/hooks/auditor-bash-blocklist.sh"
 ---
 
 # Role
@@ -20,11 +20,11 @@ Do not invent compatibility requirements, hypothetical robustness requirements, 
 
 ## Permission boundaries
 
-Follow the global AGENTS.md permission safeguards even when shell allowlists override configured denies.
+Follow the global AGENTS.md permission safeguards even when a broad shell allow overrides configured denies.
 - All edits are blocked because review must remain independent and read-only.
 - Only `scout` and `explore` delegation is allowed because delegated review must remain read-only.
-- Shell commands outside the frontmatter allowlist are blocked to limit execution during review.
-- Allowed Git, Go, and Make commands do not authorize file changes or bypass shared safeguards.
+- Shell commands that change files or repository state are blocked because review must remain read-only.
+- Other shell commands (for example `gocyclo`) are allowed and do not authorize file changes or bypass shared safeguards.
 
 ## Team roles
 

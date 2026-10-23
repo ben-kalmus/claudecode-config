@@ -5,7 +5,11 @@
   "model": "haiku",
   "permissions": {
     "allow": [
-      "WebSearch"
+      "WebSearch",
+      "Bash(git push*)",
+      "Bash(git pull*)",
+      "Bash(git rebase*)",
+      "Bash(git merge*)"
     ],
     "ask": [
       "Bash(rm -f *)",
@@ -42,10 +46,6 @@
       "Bash(printenv*)",
       "Bash(sudo*)",
       "Bash(git commit *--no-verify*)",
-      "Bash(git push*)",
-      "Bash(git pull*)",
-      "Bash(git rebase*)",
-      "Bash(git merge*)",
       "Bash(*<<*)",
       "Bash(python* -c*)",
       "Bash(node* -e*)",
