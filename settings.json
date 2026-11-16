@@ -2,7 +2,6 @@
   "env": {
     "MAX_MCP_OUTPUT_TOKENS": "120000"
   },
-  "model": "haiku",
   "permissions": {
     "allow": [
       "WebSearch",
@@ -10,11 +9,6 @@
       "Bash(git pull*)",
       "Bash(git rebase*)",
       "Bash(git merge*)"
-    ],
-    "ask": [
-      "Bash(rm -f *)",
-      "Bash(rm -rf *)",
-      "Bash(rm -fr *)"
     ],
     "deny": [
       "AskUserQuestion",
@@ -55,8 +49,14 @@
       "Bash(cat >*)",
       "Bash(echo > *)",
       "Bash(go generate*)"
+    ],
+    "ask": [
+      "Bash(rm -f *)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)"
     ]
   },
+  "model": "opus",
   "hooks": {
     "SessionStart": [
       {
@@ -115,6 +115,7 @@
       "Working..."
     ]
   },
+  "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
   "theme": "dark"
 }
