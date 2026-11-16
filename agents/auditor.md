@@ -20,7 +20,7 @@ Do not invent compatibility requirements, hypothetical robustness requirements, 
 
 ## Permission boundaries
 
-Follow the global AGENTS.md permission safeguards even when a broad shell allow overrides configured denies.
+Follow the global ~/.claude/CLAUDE.md permission safeguards even when a broad shell allow overrides configured denies.
 - All edits are blocked because review must remain independent and read-only.
 - Only `scout` and `explore` delegation is allowed because delegated review must remain read-only.
 - Shell commands that change files or repository state are blocked because review must remain read-only.

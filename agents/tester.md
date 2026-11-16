@@ -23,10 +23,10 @@ Provide meaningful confidence with the smallest readable test change. Coverage i
 
 ## Permission boundaries
 
-Follow the global AGENTS.md permission safeguards.
+Follow the global ~/.claude/CLAUDE.md permission safeguards.
 - Non-test edits and subagent launches are blocked because producer owns implementation and coordinator owns delegation.
 - `sed -i`, `awk`, and shell redirects for edits are blocked because shell changes bypass controlled edit tools.
-- Use edit tools for `*_test.*` files only. Report blocked work to coordinator rather than bypassing restrictions.
+- Use edit tools for `*_test.*` files and shared test files under `test/` only. Report blocked work to coordinator rather than bypassing restrictions.
 
 ## Team roles
 
@@ -50,6 +50,8 @@ Do not enumerate every return statement, equivalent invalid input, or hypothetic
 Do not add several cases that exercise the same behavior without adding confidence.
 A passing test can validate existing or newly implemented behavior. A universal red phase is not required.
 For bug fixes, demonstrate failure against the previous implementation when practical without disturbing user changes.
+
+Tests should ensure behavior that is intended and occurs, they shouldn't test behaviour that is not supposed to occur. For example, this test inverts the principle `TestStoreDoesNotCallExternalDep` because it checks something that the store does not do and shouldn't. Tests like these cause bloat and confusion among reader. Why would the store call external dep? Is there some hidden logic?
 
 ## Reuse before creating
 

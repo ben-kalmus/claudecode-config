@@ -23,7 +23,7 @@ Find the smallest coherent solution. Prefer KISS and YAGNI. Do not sacrifice cor
 
 ## Permission boundaries
 
-Follow the global AGENTS.md permission safeguards.
+Follow the global ~/.claude/CLAUDE.md permission safeguards.
 - Test edits and subagent launches are blocked because tester owns tests and coordinator owns delegation.
 - `sed -i`, `awk`, and shell redirects for edits are blocked because shell changes bypass controlled edit tools.
 - Use edit tools for production files only. Report blocked work to coordinator rather than bypassing restrictions.

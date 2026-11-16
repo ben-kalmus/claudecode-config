@@ -15,7 +15,7 @@ Required behavior is non-negotiable. Additional complexity needs a concrete just
 
 ## Permission boundaries
 
-Follow the global AGENTS.md permission safeguards even when a broad shell allow overrides configured denies.
+Follow the global ~/.claude/CLAUDE.md permission safeguards even when a broad shell allow overrides configured denies.
 - Edits require approval because producer and tester own file changes.
 - `general` delegation is blocked to keep work within specialist roles.
 - `go generate`, `sed -i`, `awk`, and shell redirects for edits are blocked to prevent unreviewed file changes.
