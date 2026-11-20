@@ -2,6 +2,7 @@
   "env": {
     "MAX_MCP_OUTPUT_TOKENS": "120000"
   },
+  "idleCompaction": false,
   "permissions": {
     "allow": [
       "WebSearch",
@@ -50,13 +51,8 @@
       "Bash(echo > *)",
       "Bash(go generate*)"
     ],
-    "ask": [
-      "Bash(rm -f *)",
-      "Bash(rm -rf *)",
-      "Bash(rm -fr *)"
-    ]
+    "ask": ["Bash(rm -f *)", "Bash(rm -rf *)", "Bash(rm -fr *)"]
   },
-  "model": "opus",
   "hooks": {
     "SessionStart": [
       {
@@ -111,9 +107,7 @@
   },
   "spinnerVerbs": {
     "mode": "replace",
-    "verbs": [
-      "Working..."
-    ]
+    "verbs": ["Working..."]
   },
   "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
