@@ -1,0 +1,6 @@
+{
+  "advisorModel": "sonnet",
+  "maxAdvisorPasses": 2,
+  "maxContextChars": 60000,
+  "enabled": true
+}

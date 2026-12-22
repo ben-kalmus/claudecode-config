@@ -1,8 +1,8 @@
 {
+  "cleanupPeriodDays": 3650,
   "env": {
     "MAX_MCP_OUTPUT_TOKENS": "120000"
   },
-  "idleCompaction": false,
   "permissions": {
     "allow": [
       "WebSearch",
@@ -51,7 +51,11 @@
       "Bash(echo > *)",
       "Bash(go generate*)"
     ],
-    "ask": ["Bash(rm -f *)", "Bash(rm -rf *)", "Bash(rm -fr *)"]
+    "ask": [
+      "Bash(rm -f *)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)"
+    ]
   },
   "hooks": {
     "SessionStart": [
@@ -74,6 +78,36 @@
             "command": "\"/Users/ben.kalmus/.nvm/versions/node/v22.18.0/bin/node\" \"/Users/ben.kalmus/.claude/hooks/caveman-mode-tracker.js\"",
             "timeout": 5,
             "statusMessage": "Tracking caveman mode..."
+          },
+          {
+            "type": "command",
+            "command": "\"/Users/ben.kalmus/.nvm/versions/node/v22.18.0/bin/node\" \"$HOME/.claude/hooks/lean-guard/hook.mjs\" prompt",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/Users/ben.kalmus/.nvm/versions/node/v22.18.0/bin/node\" \"$HOME/.claude/hooks/lean-guard/hook.mjs\" post-edit",
+            "timeout": 15,
+            "statusMessage": "Running astcheck-guard..."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/Users/ben.kalmus/.nvm/versions/node/v22.18.0/bin/node\" \"$HOME/.claude/hooks/lean-guard/hook.mjs\" stop",
+            "timeout": 60,
+            "statusMessage": "Running watchdog advisor..."
           }
         ]
       }
@@ -107,9 +141,29 @@
   },
   "spinnerVerbs": {
     "mode": "replace",
-    "verbs": ["Working..."]
+    "verbs": [
+      "Working..."
+    ]
   },
   "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
-  "theme": "dark"
+  "theme": "dark",
+  "idleCompaction": false,
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    }
+  }
 }
