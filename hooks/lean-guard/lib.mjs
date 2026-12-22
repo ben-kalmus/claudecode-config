@@ -1,6 +1,7 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
+	appendFileSync,
 	existsSync,
 	mkdirSync,
 	mkdtempSync,
@@ -514,10 +515,9 @@ export function parseAdvisorVerdict(rawText) {
 }
 
 export function createSessionStore(stateDir = join(tmpdir(), "claude-lean-guard")) {
-	const fileFor = (sessionId) => {
-		const safeId = String(sessionId || "default").replace(/[^A-Za-z0-9._-]/g, "_");
-		return join(stateDir, `${safeId}.json`);
-	};
+	const safeName = (sessionId) => String(sessionId || "default").replace(/[^A-Za-z0-9._-]/g, "_");
+	const stateFile = (sessionId) => join(stateDir, `${safeName(sessionId)}.json`);
+	const editsFile = (sessionId) => join(stateDir, `${safeName(sessionId)}.edits.jsonl`);
 
 	const emptyState = () => ({
 		baseCommit: null,
@@ -530,17 +530,55 @@ export function createSessionStore(stateDir = join(tmpdir(), "claude-lean-guard"
 
 	return {
 		load(sessionId) {
-			const file = fileFor(sessionId);
-			if (!existsSync(file)) return emptyState();
-			try {
-				return { ...emptyState(), ...JSON.parse(readFileSync(file, "utf8")) };
-			} catch {
-				return emptyState();
+			let state = emptyState();
+			const file = stateFile(sessionId);
+			if (existsSync(file)) {
+				try {
+					state = { ...state, ...JSON.parse(readFileSync(file, "utf8")) };
+				} catch {
+					state = emptyState();
+				}
 			}
+
+			const journal = editsFile(sessionId);
+			if (existsSync(journal)) {
+				const touched = new Set(state.touchedFiles);
+				const seen = new Set(state.seenRuleHits);
+				try {
+					const lines = readFileSync(journal, "utf8").split("\n").filter(Boolean);
+					for (const line of lines) {
+						try {
+							const rec = JSON.parse(line);
+							if (!state.baseCommit && typeof rec.baseCommit === "string" && rec.baseCommit) {
+								state.baseCommit = rec.baseCommit;
+							}
+							if (Array.isArray(rec.touchedFiles)) {
+								for (const p of rec.touchedFiles) touched.add(p);
+							}
+							if (Array.isArray(rec.seenRuleHits)) {
+								for (const r of rec.seenRuleHits) seen.add(r);
+							}
+							state.dirty = true;
+						} catch {
+							// Ignore malformed journal line.
+						}
+					}
+				} catch {
+					// Ignore unreadable journal.
+				}
+				state.touchedFiles = [...touched];
+				state.seenRuleHits = [...seen];
+			}
+			return state;
+		},
+		recordEdit(sessionId, entry) {
+			mkdirSync(stateDir, { recursive: true });
+			appendFileSync(editsFile(sessionId), JSON.stringify(entry) + "\n", "utf8");
 		},
 		save(sessionId, state) {
 			mkdirSync(stateDir, { recursive: true });
-			writeFileSync(fileFor(sessionId), JSON.stringify(state), "utf8");
+			writeFileSync(stateFile(sessionId), JSON.stringify(state), "utf8");
+			rmSync(editsFile(sessionId), { force: true });
 		},
 	};
 }

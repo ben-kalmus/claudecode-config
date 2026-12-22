@@ -208,6 +208,24 @@ func TestBad(t *testing.T) {
 			assert.equal(errStop, null);
 			assert.equal(logged.length, 1);
 			assert.match(logged[0], /nested launch denied/);
+
+			// 8. Concurrent PostToolUse calls for two files must preserve both touched files for Stop.
+			await handlePrompt({ session_id: "s3", cwd: dir }, { store });
+			writeFileSync(join(dir, "one.go"), "package test\n\nfunc One() int { return 1 }\n");
+			writeFileSync(join(dir, "two.go"), "package test\n\nfunc Two() int { return 2 }\n");
+			await Promise.all([
+				handlePostEdit(
+					{ session_id: "s3", cwd: dir, tool_name: "Write", tool_input: { file_path: "one.go" } },
+					{ store },
+				),
+				handlePostEdit(
+					{ session_id: "s3", cwd: dir, tool_name: "Write", tool_input: { file_path: "two.go" } },
+					{ store },
+				),
+			]);
+			const merged = store.load("s3");
+			assert.equal(merged.dirty, true);
+			assert.deepEqual(merged.touchedFiles.sort(), ["one.go", "two.go"]);
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
 			rmSync(stateDir, { recursive: true, force: true });

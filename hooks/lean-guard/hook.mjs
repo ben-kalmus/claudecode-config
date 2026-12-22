@@ -115,16 +115,17 @@ export async function handlePostEdit(input, deps = {}) {
 	if (editedPaths.length === 0) return null;
 
 	const state = store.load(sessionId);
-	if (!state.baseCommit) {
-		state.baseCommit = await resolveHeadCommit(cwd, exec);
-	}
-	state.dirty = true;
-	state.touchedFiles = [...new Set([...state.touchedFiles, ...editedPaths])];
-
+	const baseCommit = state.baseCommit ?? (await resolveHeadCommit(cwd, exec));
 	const seenRules = new Set(state.seenRuleHits);
+	const prevSeenSize = seenRules.size;
 	const notes = await runGoEditChecks(cwd, editedPaths, seenRules, exec);
-	state.seenRuleHits = [...seenRules];
-	store.save(sessionId, state);
+	const newRuleHits = seenRules.size > prevSeenSize ? [...seenRules].slice(prevSeenSize) : [];
+
+	store.recordEdit(sessionId, {
+		baseCommit,
+		touchedFiles: editedPaths,
+		seenRuleHits: newRuleHits,
+	});
 
 	if (notes.length === 0) return null;
 	return {
